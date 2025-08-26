@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=backspace" />
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(to right, rgb(245, 242, 242), rgb(255, 255, 255));
+            min-height: 100vh;
+            margin: 0px;
+        }
+        .container{
+            text-align: center;font-size:40px; color: rgb(35, 32, 32) ;translate: 0px 0px;margin: auto;font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            border-spacing:10px ;
+        }
+        td{
+            width: 70px;
+            background-color:rgba(235, 240, 235, 0);
+            border-radius: 4px;
+            transition: .1s;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.382);
+            padding: 10px;
+        }
+        td:hover{
+            background-color: black;
+            color: white;
+            translate: 5px -5px;
+            box-shadow: -5px 5px 10px rgba(0, 0, 0, 0.382);
+            border-radius: 10px;
+            text-shadow: 0px 0px 10px white;
+        }
+        textarea{
+            min-height: 100%;
+            min-width: 100%;
+            box-sizing: border-box;
+            border: none;
+            background-color: rgba(255, 0, 0, 0);
+            font-size: 100%;
+        }
+    </style>
+</head>
+<body >
+    <table  class="container" >
+        <tr>
+            <td colspan="3" style="padding: 0px;" >
+                <textarea  id="show" name="" id=""></textarea>
+            </td>
+            <td onclick="clear()" id="clear">
+                <span class="material-symbols-outlined" style="font-size: 110%">
+                    backspace
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td onclick="bottonV(1)">1</td>
+            <td onclick="bottonV(2)">2</td>
+            <td onclick="bottonV(3)">3</td>
+            <td onclick="bottonV('+')">+</td>
+        </tr>
+        <tr>
+            <td onclick="bottonV(4)">4</td>
+            <td onclick="bottonV(5)">5</td>
+            <td onclick="bottonV(6)">6</td>
+            <td onclick="bottonV('-')">-</td>
+        </tr>
+        <tr>
+            <td onclick="bottonV(7)">7</td>
+            <td onclick="bottonV(8)">8</td>
+            <td onclick="bottonV(9)">9</td>
+            <td onclick="bottonV('*')">*</td>
+        </tr>
+        <tr>
+            <td onclick="bottonV('/')">/</td>
+            <td onclick="bottonV(0)">0</td>
+            <td onclick="bottonV('.')">.</td>
+            <td  id="sup">=</td>
+        </tr>
+    </table>
+    <script>
+        alert('Welcome to my simple calculator project !')
+        let show = document.getElementById("show") 
+        function bottonV(numV){
+           show.innerHTML+=numV
+        }
+        document.getElementById("clear").addEventListener("click",()=>{
+            show.innerHTML=``  
+        })
+        document.getElementById("sup").addEventListener("click",()=>{
+            if(!eval(show.innerHTML)){
+                alert ('you must enter a value')
+                return ''
+            }
+            show.innerHTML=eval(show.innerHTML)
+        })
+    </script>
+</body>
+</html>
